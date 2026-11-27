@@ -106,4 +106,11 @@ export class ExerciseRepository {
 
     return exercises;
   }
+
+  async findByIds(exerciseIds: Types.ObjectId[]): Promise<ExerciseDocument[]> {
+    return exerciseModel.find({
+      _id: { $in: exerciseIds },
+      isActive: true,
+    });
+  }
 }

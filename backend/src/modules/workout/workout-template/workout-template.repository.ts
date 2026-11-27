@@ -1,17 +1,13 @@
 import { Types } from "mongoose";
 import {
-  WorkoutTemplateAttrs,
   WorkoutTemplateDocument,
   workoutTemplateModel,
 } from "./workout-template.model.js";
 import {
   CreateWorkoutTemplateData,
+  UpdateWorkoutTemplateData,
   WorkoutTemplateWithPopulatedExercises,
 } from "./workout-template.types.js";
-import {
-  ExerciseAttrs,
-  ExerciseDocument,
-} from "../../exercise/exercise.model.js";
 
 export class WorkoutTemplateRepository {
   async findById(
@@ -41,8 +37,11 @@ export class WorkoutTemplateRepository {
     return workoutTemplate;
   }
 
-  async deleteById(userId: Types.ObjectId, id: Types.ObjectId): Promise<void> {
-    await workoutTemplateModel.findOneAndDelete({
+  async deleteById(
+    userId: Types.ObjectId,
+    id: Types.ObjectId,
+  ): Promise<WorkoutTemplateDocument | null> {
+    return workoutTemplateModel.findOneAndDelete({
       userId,
       _id: id,
     });
@@ -50,5 +49,20 @@ export class WorkoutTemplateRepository {
 
   async findAll(userId: Types.ObjectId): Promise<WorkoutTemplateDocument[]> {
     return workoutTemplateModel.find({ userId });
+  }
+
+  async updateById(
+    userId: Types.ObjectId,
+    id: Types.ObjectId,
+    updateData: UpdateWorkoutTemplateData,
+  ): Promise<WorkoutTemplateDocument | null> {
+    return workoutTemplateModel.findOneAndUpdate(
+      {
+        userId,
+        _id: id,
+      },
+      { $set: updateData },
+      { new: true, runValidators: true },
+    );
   }
 }

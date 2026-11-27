@@ -1,11 +1,13 @@
 import { Types } from "mongoose";
 import {
   CreateWorkoutTemplateRequestDTO,
+  UpdateWorkoutTemplateRequestDTO,
   WorkoutTemplateListItemResponseDTO,
   WorkoutTemplateWithExercisesResponseDTO,
 } from "./workout-template.dtos.js";
 import {
   CreateWorkoutTemplateData,
+  UpdateWorkoutTemplateData,
   WorkoutTemplateWithPopulatedExercises,
 } from "./workout-template.types.js";
 import { WorkoutTemplateDocument } from "./workout-template.model.js";
@@ -68,3 +70,25 @@ export const toWorkoutTemplateListItemResponseDTO = (
   createdAt: workoutTemplate.createdAt,
   updatedAt: workoutTemplate.updatedAt,
 });
+
+export const toUpdateWorkoutTemplateData = (
+  workoutTemplateDetails: UpdateWorkoutTemplateRequestDTO,
+): UpdateWorkoutTemplateData => {
+  const updateData: UpdateWorkoutTemplateData = {};
+
+  if (workoutTemplateDetails.name !== undefined) {
+    updateData.name = workoutTemplateDetails.name;
+  }
+
+  if (workoutTemplateDetails.exercises !== undefined) {
+    updateData.exercises = workoutTemplateDetails.exercises.map((exercise) => ({
+      exerciseId: new Types.ObjectId(exercise.exerciseId),
+      order: exercise.order,
+      targetSets: exercise.targetSets,
+      targetReps: exercise.targetReps,
+      restTimer: exercise.restTimer,
+    }));
+  }
+
+  return updateData;
+};

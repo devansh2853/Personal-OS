@@ -42,3 +42,14 @@ export type WorkoutTemplateWithPopulatedExercises = {
   createdAt: Date;
   updatedAt: Date;
 };
+
+export type UpdateWorkoutTemplateData = {
+  name?: string;
+  exercises?: {
+    exerciseId: Types.ObjectId;
+    order: number;
+    targetSets: number;
+    targetReps: string;
+    restTimer: number;
+  }[];
+};

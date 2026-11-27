@@ -4,6 +4,7 @@ import { AppError } from "../../../errors/app.error.js";
 import { WorkoutTemplateService } from "./workout-template.service.js";
 import {
   CreateWorkoutTemplateRequestDTO,
+  UpdateWorkoutTemplateRequestDTO,
   WorkoutTemplateListItemResponseDTO,
   WorkoutTemplateWithExercisesResponseDTO,
 } from "./workout-template.dtos.js";
@@ -84,5 +85,34 @@ export class WorkoutTemplateController {
       await this.workoutTemplateService.getWorkoutTemplatesByUserId(userId);
 
     res.status(200).json(workoutTemplates);
+  }
+
+  async updateWorkoutTemplate(
+    req: Request<
+      { workoutTemplateId: string },
+      {},
+      UpdateWorkoutTemplateRequestDTO
+    >,
+    res: Response,
+  ): Promise<void> {
+    const { workoutTemplateId } = req.params;
+    const userId: Types.ObjectId = req.userId;
+    if (!userId) {
+      throw new AppError(401, "Unauthorized");
+    }
+
+    if (!Types.ObjectId.isValid(workoutTemplateId)) {
+      console.log(workoutTemplateId);
+      throw new AppError(400, "Invalid Workout Template Id");
+    }
+
+    const updatedWorkoutTemplate =
+      await this.workoutTemplateService.updateWorkoutTemplate(
+        userId,
+        new Types.ObjectId(workoutTemplateId),
+        req.body,
+      );
+
+    res.status(200).json(updatedWorkoutTemplate);
   }
 }

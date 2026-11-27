@@ -1,8 +1,6 @@
 import {
   ExerciseCategory,
-  ExerciseForce,
   ExerciseLevel,
-  ExerciseMechanic,
   WeightType,
 } from "../../exercise/exercise.enums.js";
 
@@ -53,4 +51,16 @@ export interface WorkoutTemplateListItemResponseDTO {
   exerciseCount: number;
   createdAt: Date;
   updatedAt: Date;
+}
+
+//Update
+export interface UpdateWorkoutTemplateRequestDTO {
+  name?: string;
+  exercises?: {
+    exerciseId: string;
+    order: number;
+    targetSets: number;
+    targetReps: string;
+    restTimer: number;
+  }[];
 }
