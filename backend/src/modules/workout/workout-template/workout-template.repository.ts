@@ -65,4 +65,14 @@ export class WorkoutTemplateRepository {
       { new: true, runValidators: true },
     );
   }
+
+  async findByIdForSessionCreation(
+    userId: Types.ObjectId,
+    id: Types.ObjectId,
+  ): Promise<WorkoutTemplateDocument | null> {
+    return workoutTemplateModel.findOne({
+      _id: id,
+      userId,
+    });
+  }
 }
